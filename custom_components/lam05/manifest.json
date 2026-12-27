@@ -1,0 +1,12 @@
+{
+  "domain": "lam05",
+  "name": "LIFAair LAM05",
+  "codeowners": ["@remeyes"],
+  "config_flow": true,
+  "documentation": "https://github.com/remeyes/ha-lam05",
+  "issue_tracker": "https://github.com/remeyes/ha-lam05/issues",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "requirements": ["broadlink-async==1.4.1"],
+  "version": "1.0.0"
+}
