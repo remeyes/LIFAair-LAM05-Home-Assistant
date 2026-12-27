@@ -5,6 +5,7 @@ Lokalne odczyty i sterowanie oczyszczaczem przez sterownik LAM05 (Broadlink `0x4
 ## Co udostępnia
 
 - wentylator: włącz/wyłącz, Smart, Noc, Turbo, prędkość,
+- lista trybów (wyłączony, Smart, Noc, Turbo, ręczny) i suwak mocy 0-121,
 - czujniki: CO₂, TVOC, formaldehyd, PM1, PM2,5, PM10, temperatura, wilgotność,
 - filtry (%): wstępny, HEPA, węglowy,
 - stan: oczyszczacz połączony, App Control,
