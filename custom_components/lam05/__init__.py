@@ -12,7 +12,13 @@ from homeassistant.exceptions import ConfigEntryNotReady
 from .client import Lam05, NotLam05
 from .coordinator import Lam05Coordinator
 
-PLATFORMS = [Platform.BINARY_SENSOR, Platform.FAN, Platform.SELECT, Platform.SENSOR]
+PLATFORMS = [
+    Platform.BINARY_SENSOR,
+    Platform.FAN,
+    Platform.NUMBER,
+    Platform.SELECT,
+    Platform.SENSOR,
+]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
