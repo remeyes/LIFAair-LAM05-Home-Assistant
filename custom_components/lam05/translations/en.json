@@ -33,6 +33,7 @@
         }
       }
     },
-    "select": { "standard": { "name": "Standard", "state": { "us": "US", "cn": "CN" } } }
+    "number": { "power": { "name": "Power" } },
+    "select": { "mode": { "name": "Mode", "state": { "off": "Off", "auto": "Smart", "night": "Night", "turbo": "Turbo", "manual": "Manual" } }, "standard": { "name": "Standard", "state": { "us": "US", "cn": "CN" } } }
   }
 }

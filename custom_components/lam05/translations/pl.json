@@ -33,6 +33,7 @@
         }
       }
     },
-    "select": { "standard": { "name": "Norma", "state": { "us": "US", "cn": "CN" } } }
+    "number": { "power": { "name": "Moc" } },
+    "select": { "mode": { "name": "Tryb", "state": { "off": "Wyłączony", "auto": "Smart", "night": "Noc", "turbo": "Turbo", "manual": "Ręczny" } }, "standard": { "name": "Norma", "state": { "us": "US", "cn": "CN" } } }
   }
 }
