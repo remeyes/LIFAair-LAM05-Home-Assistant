@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": { "user": { "title": "LIFAair LAM05", "data": { "host": "Adres IP sterownika" } } },
+    "error": {
+      "cannot_connect": "Nie udało się połączyć.",
+      "not_lam05": "Pod tym adresem jest inne urządzenie."
+    },
+    "abort": { "already_configured": "Ten sterownik jest już dodany." }
+  },
+  "entity": {
+    "sensor": {
+      "co2": { "name": "CO2" },
+      "formaldehyde": { "name": "Formaldehyd" },
+      "tvoc": { "name": "TVOC" },
+      "pm1": { "name": "PM1" },
+      "pm2_5": { "name": "PM2,5" },
+      "pm10": { "name": "PM10" },
+      "temperature": { "name": "Temperatura" },
+      "humidity": { "name": "Wilgotność" },
+      "filter_pre": { "name": "Filtr wstępny" },
+      "filter_hepa": { "name": "Filtr HEPA" },
+      "filter_carbon": { "name": "Filtr węglowy" }
+    },
+    "binary_sensor": {
+      "purifier_online": { "name": "Oczyszczacz połączony" },
+      "app_control": { "name": "App Control" }
+    },
+    "fan": {
+      "purifier": {
+        "name": "Oczyszczacz",
+        "state_attributes": {
+          "preset_mode": { "state": { "auto": "Smart", "night": "Noc", "turbo": "Turbo" } }
+        }
+      }
+    },
+    "select": { "standard": { "name": "Norma", "state": { "us": "US", "cn": "CN" } } }
+  }
+}

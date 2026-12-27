@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": { "user": { "title": "LIFAair LAM05", "data": { "host": "Controller IP address" } } },
+    "error": {
+      "cannot_connect": "Failed to connect.",
+      "not_lam05": "A different device answers at this address."
+    },
+    "abort": { "already_configured": "This controller is already added." }
+  },
+  "entity": {
+    "sensor": {
+      "co2": { "name": "CO2" },
+      "formaldehyde": { "name": "Formaldehyde" },
+      "tvoc": { "name": "TVOC" },
+      "pm1": { "name": "PM1" },
+      "pm2_5": { "name": "PM2.5" },
+      "pm10": { "name": "PM10" },
+      "temperature": { "name": "Temperature" },
+      "humidity": { "name": "Humidity" },
+      "filter_pre": { "name": "Pre-filter" },
+      "filter_hepa": { "name": "HEPA filter" },
+      "filter_carbon": { "name": "Carbon filter" }
+    },
+    "binary_sensor": {
+      "purifier_online": { "name": "Purifier connected" },
+      "app_control": { "name": "App Control" }
+    },
+    "fan": {
+      "purifier": {
+        "name": "Purifier",
+        "state_attributes": {
+          "preset_mode": { "state": { "auto": "Smart", "night": "Night", "turbo": "Turbo" } }
+        }
+      }
+    },
+    "select": { "standard": { "name": "Standard", "state": { "us": "US", "cn": "CN" } } }
+  }
+}
