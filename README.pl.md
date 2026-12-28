@@ -3,7 +3,7 @@
 [English version](README.md)
 
 Lokalne odczyty jakości powietrza i sterowanie oczyszczaczem przez sterownik LIFAair LAM05. Bez
-chmury, bez konta i bez aplikacji LIFAair.
+chmury i bez konta, a aplikacja LIFAair nie jest konieczna.
 
 [![HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=remeyes&repository=ha-lam05&category=integration)
 [![Config flow](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lam05)
@@ -46,7 +46,25 @@ normalne. Dane odświeżają się co 10 sekund.
 
 ## 1. Podłącz LAM05 do Wi-Fi
 
-Pomiń, jeśli sterownik jest już w sieci.
+Pomiń, jeśli sterownik jest już w sieci. W przeciwnym razie wybierz jeden z dwóch sposobów:
+
+| | A. Aplikacja LIFAair | B. Skrypt z tego repo |
+|---|---|---|
+| Potrzebujesz | telefonu z aplikacją | komputera z Pythonem 3.9 lub nowszym |
+| Adres MAC | 6 ostatnich znaków, z odwrotu LAM05 | niepotrzebny |
+| Adres IP sterownika | sprawdzasz w routerze | podaje go skrypt |
+
+### Sposób A: aplikacja LIFAair
+
+1. Połącz telefon z siecią 2,4 GHz.
+2. Dodaj LAM05 w aplikacji LIFAair zgodnie z jej instrukcjami. Aplikacja wymaga podania **6 ostatnich
+   znaków adresu MAC**, które są na odwrocie LAM05.
+3. Znajdź LAM05 po adresie MAC na liście urządzeń w routerze i zarezerwuj jego adres IP.
+4. Przejdź do [kroku 2](#2-zainstaluj-integrację), a przy dodawaniu integracji podaj ten adres IP.
+
+### Sposób B: skrypt, bez aplikacji
+
+Adres MAC nie jest potrzebny ani tutaj, ani w integracji.
 
 Sterownik odczytuje nazwę sieci i hasło z pakietów w eterze, więc komputer musi być przez kilka minut
 w 2,4 GHz. Skrypt uruchom na zwykłym komputerze, nie na Home Assistant OS. Wymaga Pythona 3.9 lub
