@@ -1,25 +1,161 @@
-# LIFAair LAM05 dla Home Assistant
+# LIFAair LAM05 for Home Assistant
 
-Lokalne odczyty i sterowanie oczyszczaczem przez sterownik LAM05 (Broadlink `0x4ec2`), bez chmury.
+[Polska wersja](README.pl.md)
 
-## Co udostępnia
+Local air quality readings and air purifier control through the LIFAair LAM05 controller. No cloud,
+no account and no LIFAair app.
 
-- wentylator: włącz/wyłącz, Smart, Noc, Turbo, prędkość,
-- lista trybów (wyłączony, Smart, Noc, Turbo, ręczny) i suwak mocy 0-121,
-- czujniki: CO₂, TVOC, formaldehyd, PM1, PM2,5, PM10, temperatura, wilgotność,
-- filtry (%): wstępny, HEPA, węglowy,
-- stan: oczyszczacz połączony, App Control,
-- wybór normy US/CN.
+[![HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=remeyes&repository=ha-lam05&category=integration)
+[![Config flow](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lam05)
 
-## Instalacja
+This is a custom integration, not a Home Assistant OS add-on. It works on every installation type,
+including Home Assistant OS.
 
-Skopiuj `custom_components/lam05` do `config/custom_components/`, zrestartuj Home Assistant,
-potem Ustawienia → Urządzenia i usługi → Dodaj integrację → **LIFAair LAM05** i podaj adres IP
-sterownika. Adres najlepiej zarezerwować w routerze.
+## What you can do
 
-App Control w menu sterownika musi być włączone, inaczej komendy są odrzucane.
+- See CO₂, particulates, TVOC and formaldehyde on dashboards, with history and long-term statistics.
+- Turn the purifier on and off, and change its mode and speed.
+- Build automations, for example Turbo when PM2.5 rises or Night mode at bedtime.
+- Keep an eye on filter condition.
 
-## Stan
+### Entities
 
-Sprawdzone na firmware 10026 poza Home Assistant (dekodowanie i odczyt).
-W działającym Home Assistant jeszcze nie.
+| Entity | Details | Needs the purifier |
+|---|---|---|
+| CO2 | ppm | no |
+| PM1, PM2.5, PM10 | µg/m³ | no |
+| TVOC | µg/m³ | no |
+| Formaldehyde | mg/m³ | no |
+| Temperature, Humidity | °C, % | yes |
+| Pre-filter, HEPA filter, Carbon filter | % | yes |
+| Purifier (fan) | on/off, speed in %, Smart / Night / Turbo | yes |
+| Mode | Off, Smart, Night, Turbo, Manual | yes |
+| Power | 0-121, the controller's own scale; switches to Manual | yes |
+| Standard | US or CN air quality standard | no |
+| Purifier connected, App Control | diagnostics | no |
+
+The LAM05 also works on its own. Entities that need the purifier are then unavailable or unknown,
+which is expected. Data refreshes every 10 seconds.
+
+## Requirements
+
+- LIFAair LAM05 (Broadlink device type `0x4ec2`). Other LIFAair models are not supported.
+- Home Assistant 2025.3 or newer.
+- A **2.4 GHz** Wi-Fi network with WPA2. The LAM05 does not support 5 GHz.
+- **App Control** enabled in the controller's menu, otherwise it rejects commands. Readings work
+  without it.
+
+## 1. Connect the LAM05 to Wi-Fi
+
+Skip this step if the controller is already on your network.
+
+The controller picks up the network name and password from packets in the air, so the computer you
+use must be on 2.4 GHz for a few minutes. Run the script on a regular computer, not on Home
+Assistant OS. It needs Python 3.9 or newer and no extra libraries.
+
+1. Connect the computer to 2.4 GHz. If both bands share one name, turn off 5 GHz in the router for
+   now. Do not rename the 2.4 GHz network, because the LAM05 remembers that name.
+2. Download [lam05_wifi.py](https://raw.githubusercontent.com/remeyes/ha-lam05/main/tools/lam05_wifi.py) and run it:
+
+   ```bash
+   python3 lam05_wifi.py
+   ```
+
+   On Windows use `py lam05_wifi.py`. The script checks the band and refuses to start on 5 GHz.
+3. Enter the network name (`Nazwa sieci`) and password (`Hasło`). The script's messages are in
+   Polish. The password can have up to 32 characters and stays hidden while you type.
+4. On the LAM05 choose Settings → Wi-Fi connection and confirm, then press Enter in the script. Let
+   it finish: it tries three transmission variants, up to 4 minutes in total.
+5. `Połączony! IP: ...` means it worked. Reserve that IP address in your router and turn 5 GHz back
+   on.
+
+> During this step someone within radio range could read your Wi-Fi password. The original LIFAair
+> app works the same way.
+
+## 2. Install the integration
+
+**HACS (recommended)**
+
+1. Use the HACS button above, or in HACS open ⋮ → Custom repositories, add
+   `https://github.com/remeyes/ha-lam05` and choose the type Integration.
+2. Download **LIFAair LAM05** and restart Home Assistant.
+
+**Manually:** copy `custom_components/lam05` to `config/custom_components/` and restart Home
+Assistant.
+
+## 3. Add the controller
+
+Go to Settings → Devices & services → Add integration → **LIFAair LAM05** and enter the controller's
+IP address. If the address changes later, add the integration again with the new one: the existing
+entry is updated and nothing is duplicated.
+
+## Automation examples
+
+Entity IDs depend on your language and area, so replace the ones below with yours.
+
+```yaml
+alias: Turbo when PM2.5 is high
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.lam05_pm2_5
+    above: 35
+    for: "00:05:00"
+actions:
+  - action: fan.set_preset_mode
+    target:
+      entity_id: fan.lam05_purifier
+    data:
+      preset_mode: turbo
+```
+
+```yaml
+alias: Open a window when CO2 is high
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.lam05_co2
+    above: 1200
+    for: "00:10:00"
+actions:
+  - action: persistent_notification.create
+    data:
+      message: "CO2: {{ states('sensor.lam05_co2') }} ppm. Time to air the room."
+```
+
+Preset modes in automations: `auto` (Smart), `night`, `turbo`.
+
+## Troubleshooting
+
+**Home Assistant cannot connect, although the router shows the LAM05.** Home Assistant does not have
+to be on 2.4 GHz, but the router must pass traffic between it and the LAM05. Some routers do not do
+this for devices on 5 GHz.
+
+- Test from Home Assistant, not from a laptop. A laptop on 5 GHz may get no reply even when Home
+  Assistant works fine.
+- Connect the Home Assistant server by cable or over 2.4 GHz.
+- In the router turn off client isolation (AP isolation), then band steering (Smart Connect).
+- After Wi-Fi changes, unplug the LAM05 for 10 seconds.
+
+**The Wi-Fi script gets no confirmation.** Check that the computer is still on 2.4 GHz and that the
+password is correct. Look for the LAM05 in the router too: a firewall can block only the
+confirmation.
+
+**The purifier is unavailable.** Check that it is powered on and paired with the LAM05. The Purifier
+connected entity shows the current state.
+
+**Commands are rejected.** Turn on App Control in the controller's menu.
+
+Still stuck? [Open an issue](https://github.com/remeyes/ha-lam05/issues) with your Home Assistant
+version and log entries for `lam05`. Remove passwords and other private data first.
+
+## Status
+
+| Part | Tested |
+|---|---|
+| Readings | yes, firmware 10026, Home Assistant 2026.12 |
+| Purifier control | not yet in a running Home Assistant |
+| Wi-Fi setup | transmission yes, from macOS; the script has not been tried on Windows or Linux |
+
+This is an unofficial community project, not affiliated with LIFAair or Broadlink. It uses
+[broadlink-async](https://github.com/DAB-LABS/broadlink-async).
+
+Licensed under the [MIT License](LICENSE).
