@@ -3,7 +3,7 @@
 [Polska wersja](README.pl.md)
 
 Local air quality readings and air purifier control through the LIFAair LAM05 controller. No cloud,
-no account and no LIFAair app.
+no account, and the LIFAair app is optional.
 
 [![HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=remeyes&repository=ha-lam05&category=integration)
 [![Config flow](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lam05)
@@ -47,7 +47,26 @@ which is expected. Data refreshes every 10 seconds.
 
 ## 1. Connect the LAM05 to Wi-Fi
 
-Skip this step if the controller is already on your network.
+Skip this step if the controller is already on your network. Otherwise choose one of two ways:
+
+| | A. LIFAair app | B. Script from this repo |
+|---|---|---|
+| You need | a phone with the app | a computer with Python 3.9 or newer |
+| MAC address | last 6 characters, from the back of the LAM05 | not needed |
+| Controller's IP address | look it up in the router | shown by the script |
+
+### Option A: LIFAair app
+
+1. Connect the phone to your 2.4 GHz network.
+2. Add the LAM05 in the LIFAair app and follow its instructions. The app asks for the **last 6
+   characters of the MAC address**, printed on the back of the LAM05.
+3. Find the LAM05 in your router's device list by its MAC address and reserve its IP address.
+4. Go to [step 2](#2-install-the-integration), then enter that IP address when adding the
+   integration.
+
+### Option B: script, without the app
+
+You do not need the MAC address, neither here nor in the integration.
 
 The controller picks up the network name and password from packets in the air, so the computer you
 use must be on 2.4 GHz for a few minutes. Run the script on a regular computer, not on Home
