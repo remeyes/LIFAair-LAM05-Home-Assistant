@@ -113,6 +113,85 @@ Go to Settings → Devices & services → Add integration → **LIFAair LAM05** 
 IP address. If the address changes later, add the integration again with the new one: the existing
 entry is updated and nothing is duplicated.
 
+## History and charts
+
+Home Assistant records every LAM05 sensor by itself, so there is nothing to turn on. It keeps two
+kinds of data:
+
+- **Detailed history:** every change, kept for 10 days by default.
+- **Long-term statistics:** hourly mean, minimum and maximum, kept without a time limit.
+
+History starts when you add the integration. Periods when the LAM05 was offline stay empty.
+
+### Charts on a dashboard
+
+Entity IDs depend on your language and area, so replace the ones below with yours.
+
+Add a card, choose Manual and paste one of these. The first shows a week of CO₂, the second a day of
+particulates.
+
+```yaml
+type: statistics-graph
+title: CO2, last 7 days
+entities:
+  - sensor.lam05_co2
+period: hour
+days_to_show: 7
+stat_types:
+  - mean
+  - min
+  - max
+chart_type: line
+```
+
+```yaml
+type: history-graph
+title: Particulates, last 24 hours
+hours_to_show: 24
+entities:
+  - sensor.lam05_pm1
+  - sensor.lam05_pm2_5
+  - sensor.lam05_pm10
+```
+
+### Data for other integrations and custom UIs
+
+The data sits in the standard Home Assistant recorder, so anything that reads history or statistics
+can use it, including custom chart cards.
+
+In scripts and automations (Home Assistant 2025.6 or newer):
+
+```yaml
+action: recorder.get_statistics
+data:
+  statistic_ids:
+    - sensor.lam05_co2
+  start_time: "{{ now() - timedelta(days=7) }}"
+  period: hour
+  types:
+    - mean
+    - min
+    - max
+response_variable: lam05_history
+```
+
+In a custom card or panel:
+
+```js
+const stats = await hass.callWS({
+  type: "recorder/statistics_during_period",
+  start_time: new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString(),
+  statistic_ids: ["sensor.lam05_co2"],
+  period: "hour",
+  types: ["mean", "min", "max"],
+});
+// stats["sensor.lam05_co2"] = [{ start, end, mean, min, max }, ...]
+```
+
+From outside Home Assistant use the
+[REST API](https://developers.home-assistant.io/docs/api/rest/) (`/api/history/period`) with a
+long-lived access token.
+
 ## Automation examples
 
 Entity IDs depend on your language and area, so replace the ones below with yours.
