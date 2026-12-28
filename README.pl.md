@@ -1,11 +1,11 @@
-# LIFAair LAM05 dla Home Assistant
+# LIFAair LAM05 Home Assistant
 
 [English version](README.md)
 
 Lokalne odczyty jakości powietrza i sterowanie oczyszczaczem przez sterownik LIFAair LAM05. Bez
 chmury i bez konta, a aplikacja LIFAair nie jest konieczna.
 
-[![HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=remeyes&repository=ha-lam05&category=integration)
+[![HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=remeyes&repository=LIFAair-LAM05-Home-Assistant&category=integration)
 [![Config flow](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lam05)
 
 To integracja niestandardowa, a nie dodatek (add-on) do Home Assistant OS. Działa na każdym typie
@@ -72,7 +72,7 @@ nowszego, bez dodatkowych bibliotek.
 
 1. Połącz komputer z 2,4 GHz. Gdy oba pasma mają wspólną nazwę, wyłącz na ten czas 5 GHz w routerze.
    Nazwy sieci 2,4 GHz nie zmieniaj, bo LAM05 ją zapamięta.
-2. Pobierz [lam05_wifi.py](https://raw.githubusercontent.com/remeyes/ha-lam05/main/tools/lam05_wifi.py) i uruchom:
+2. Pobierz [lam05_wifi.py](https://raw.githubusercontent.com/remeyes/LIFAair-LAM05-Home-Assistant/main/tools/lam05_wifi.py) i uruchom:
 
    ```bash
    python3 lam05_wifi.py
@@ -93,7 +93,7 @@ nowszego, bez dodatkowych bibliotek.
 **HACS (zalecane)**
 
 1. Użyj przycisku HACS powyżej albo w HACS otwórz ⋮ → Niestandardowe repozytoria, dodaj
-   `https://github.com/remeyes/ha-lam05` i wybierz typ Integracja.
+   `https://github.com/remeyes/LIFAair-LAM05-Home-Assistant` i wybierz typ Integracja.
 2. Pobierz **LIFAair LAM05** i zrestartuj Home Assistant.
 
 **Ręcznie:** skopiuj `custom_components/lam05` do `config/custom_components/` i zrestartuj Home
@@ -160,7 +160,7 @@ Oczyszczacz połączony.
 
 **Komendy są odrzucane.** Włącz App Control w menu sterownika.
 
-Nadal nie działa? [Zgłoś problem](https://github.com/remeyes/ha-lam05/issues), podając wersję Home
+Nadal nie działa? [Zgłoś problem](https://github.com/remeyes/LIFAair-LAM05-Home-Assistant/issues), podając wersję Home
 Assistant i wpisy z logu dotyczące `lam05`. Usuń z nich hasła i inne prywatne dane.
 
 ## Stan

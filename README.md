@@ -1,11 +1,11 @@
-# LIFAair LAM05 for Home Assistant
+# LIFAair LAM05 Home Assistant
 
 [Polska wersja](README.pl.md)
 
 Local air quality readings and air purifier control through the LIFAair LAM05 controller. No cloud,
 no account, and the LIFAair app is optional.
 
-[![HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=remeyes&repository=ha-lam05&category=integration)
+[![HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=remeyes&repository=LIFAair-LAM05-Home-Assistant&category=integration)
 [![Config flow](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lam05)
 
 This is a custom integration, not a Home Assistant OS add-on. It works on every installation type,
@@ -74,7 +74,7 @@ Assistant OS. It needs Python 3.9 or newer and no extra libraries.
 
 1. Connect the computer to 2.4 GHz. If both bands share one name, turn off 5 GHz in the router for
    now. Do not rename the 2.4 GHz network, because the LAM05 remembers that name.
-2. Download [lam05_wifi.py](https://raw.githubusercontent.com/remeyes/ha-lam05/main/tools/lam05_wifi.py) and run it:
+2. Download [lam05_wifi.py](https://raw.githubusercontent.com/remeyes/LIFAair-LAM05-Home-Assistant/main/tools/lam05_wifi.py) and run it:
 
    ```bash
    python3 lam05_wifi.py
@@ -96,7 +96,7 @@ Assistant OS. It needs Python 3.9 or newer and no extra libraries.
 **HACS (recommended)**
 
 1. Use the HACS button above, or in HACS open ⋮ → Custom repositories, add
-   `https://github.com/remeyes/ha-lam05` and choose the type Integration.
+   `https://github.com/remeyes/LIFAair-LAM05-Home-Assistant` and choose the type Integration.
 2. Download **LIFAair LAM05** and restart Home Assistant.
 
 **Manually:** copy `custom_components/lam05` to `config/custom_components/` and restart Home
@@ -163,7 +163,7 @@ connected entity shows the current state.
 
 **Commands are rejected.** Turn on App Control in the controller's menu.
 
-Still stuck? [Open an issue](https://github.com/remeyes/ha-lam05/issues) with your Home Assistant
+Still stuck? [Open an issue](https://github.com/remeyes/LIFAair-LAM05-Home-Assistant/issues) with your Home Assistant
 version and log entries for `lam05`. Remove passwords and other private data first.
 
 ## Status
