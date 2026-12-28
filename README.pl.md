@@ -110,6 +110,84 @@ Otwórz Ustawienia → Urządzenia i usługi → Dodaj integrację → **LIFAair
 sterownika. Jeśli adres się później zmieni, dodaj integrację ponownie z nowym: istniejący wpis
 zostanie zaktualizowany, bez duplikatu.
 
+## Historia i wykresy
+
+Home Assistant sam zapisuje wszystkie czujniki LAM05, nie trzeba niczego włączać. Przechowuje dwa
+rodzaje danych:
+
+- **Szczegółowa historia:** każda zmiana, domyślnie z ostatnich 10 dni.
+- **Statystyki długoterminowe:** średnia, minimum i maksimum z każdej godziny, bez limitu czasu.
+
+Historia zaczyna się od dodania integracji. Okresy, gdy LAM05 był niedostępny, pozostają puste.
+
+### Wykresy na pulpicie
+
+Identyfikatory encji zależą od języka i obszaru, więc zamień poniższe na swoje.
+
+Dodaj kartę, wybierz Ręcznie i wklej jedną z poniższych. Pierwsza pokazuje CO₂ z tygodnia, druga pyły
+z ostatniej doby.
+
+```yaml
+type: statistics-graph
+title: CO2, ostatnie 7 dni
+entities:
+  - sensor.lam05_co2
+period: hour
+days_to_show: 7
+stat_types:
+  - mean
+  - min
+  - max
+chart_type: line
+```
+
+```yaml
+type: history-graph
+title: Pyły, ostatnie 24 godziny
+hours_to_show: 24
+entities:
+  - sensor.lam05_pm1
+  - sensor.lam05_pm2_5
+  - sensor.lam05_pm10
+```
+
+### Dane dla innych integracji i własnych interfejsów
+
+Dane są w standardowym rejestratorze Home Assistant, więc może z nich korzystać wszystko, co czyta
+historię lub statystyki, także niestandardowe karty wykresów.
+
+W skryptach i automatyzacjach (Home Assistant 2025.6 lub nowszy):
+
+```yaml
+action: recorder.get_statistics
+data:
+  statistic_ids:
+    - sensor.lam05_co2
+  start_time: "{{ now() - timedelta(days=7) }}"
+  period: hour
+  types:
+    - mean
+    - min
+    - max
+response_variable: lam05_history
+```
+
+We własnej karcie lub panelu:
+
+```js
+const stats = await hass.callWS({
+  type: "recorder/statistics_during_period",
+  start_time: new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString(),
+  statistic_ids: ["sensor.lam05_co2"],
+  period: "hour",
+  types: ["mean", "min", "max"],
+});
+// stats["sensor.lam05_co2"] = [{ start, end, mean, min, max }, ...]
+```
+
+Spoza Home Assistant użyj [REST API](https://developers.home-assistant.io/docs/api/rest/)
+(`/api/history/period`) z tokenem dostępu długoterminowego.
+
 ## Przykłady automatyzacji
 
 Identyfikatory encji zależą od języka i obszaru, więc zamień poniższe na swoje.
