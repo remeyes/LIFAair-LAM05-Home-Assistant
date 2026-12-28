@@ -23,11 +23,16 @@ instalacji, także na Home Assistant OS.
 | Encja | Szczegóły | Wymaga oczyszczacza |
 |---|---|---|
 | CO2 | ppm | nie |
-| PM1, PM2,5, PM10 | µg/m³ | nie |
+| PM1 | µg/m³ | nie |
+| PM2,5 | µg/m³ | nie |
+| PM10 | µg/m³ | nie |
 | TVOC | µg/m³ | nie |
 | Formaldehyd | mg/m³ | nie |
-| Temperatura, Wilgotność | °C, % | tak |
-| Filtr wstępny, HEPA, węglowy | % | tak |
+| Temperatura | °C | tak |
+| Wilgotność | % | tak |
+| Filtr wstępny | % | tak |
+| Filtr HEPA | % | tak |
+| Filtr węglowy | % | tak |
 | Oczyszczacz (wentylator) | włącz/wyłącz, prędkość w %, Smart / Noc / Turbo | tak |
 | Tryb | Wyłączony, Smart, Noc, Turbo, Ręczny | tak |
 | Moc | 0-121 w skali sterownika; przełącza w tryb ręczny | tak |

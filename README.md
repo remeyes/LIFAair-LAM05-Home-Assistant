@@ -23,11 +23,16 @@ including Home Assistant OS.
 | Entity | Details | Needs the purifier |
 |---|---|---|
 | CO2 | ppm | no |
-| PM1, PM2.5, PM10 | µg/m³ | no |
+| PM1 | µg/m³ | no |
+| PM2.5 | µg/m³ | no |
+| PM10 | µg/m³ | no |
 | TVOC | µg/m³ | no |
 | Formaldehyde | mg/m³ | no |
-| Temperature, Humidity | °C, % | yes |
-| Pre-filter, HEPA filter, Carbon filter | % | yes |
+| Temperature | °C | yes |
+| Humidity | % | yes |
+| Pre-filter | % | yes |
+| HEPA filter | % | yes |
+| Carbon filter | % | yes |
 | Purifier (fan) | on/off, speed in %, Smart / Night / Turbo | yes |
 | Mode | Off, Smart, Night, Turbo, Manual | yes |
 | Power | 0-121, the controller's own scale; switches to Manual | yes |
